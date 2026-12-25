@@ -1,0 +1,74 @@
+// Saltwake at low tide. Rooms 0..8 run west to east, north to south.
+// The fourth character in a route is west. A dash means no passage.
+string routes(int r) {
+    if (r == 0) return "-13-";
+    if (r == 1) return "-240";
+    if (r == 2) return "--51";
+    if (r == 3) return "046-";
+    if (r == 4) return "1573";
+    if (r == 5) return "2-84";
+    if (r == 6) return "37--";
+    if (r == 7) return "48-6";
+    if (r == 8) return "5--7";
+    return "----";
+}
+
+string title(int r) {
+    if (r == 0) return "The Bell Orchard";
+    if (r == 1) return "Beacon Stair";
+    if (r == 2) return "Hall of Soundings";
+    if (r == 3) return "The Tinsmith";
+    if (r == 4) return "Saltwake Quay";
+    if (r == 5) return "Eelgrass Market";
+    if (r == 6) return "Hull of the Mercy";
+    if (r == 7) return "Brine Flats";
+    if (r == 8) return "Whalefall";
+    return "The Lantern Room";
+}
+
+string describe(int r) {
+    if (r == 0) return "Three bronze bells hang like fruit on a dead pear tree. A hole beneath its roots breathes in time with the surf. A slate reads LOW / MID / HIGH. Try RING followed by three notes.";
+    if (r == 1) return "Three empty sockets stare from an iron door. Above it a spiral stair winds out of sight. With all three sparks, climb UP.";
+    if (r == 2) return "A chart of the bay is pricked with pinholes. Between them, in cramped ink, someone has written a song. SEARCH the chart.";
+    if (r == 3) return "Molten tin draws silver rivers across the bench. Fen fits a new hand to a clockwork gull. TALK to Fen or FORGE a blade from two scrap.";
+    if (r == 4) return "Lanterns bob on a black tide. Out past the breakwater a ship sounds its horn, once, then twice. Keeper Iona stands by a cold brazier. TALK to her or REST by the coals.";
+    if (r == 5) return "A fishmonger pours hot broth into empty urchin shells. A brass sign promises a second wind. BUY a tonic for two coins.";
+    if (r == 6) return "A wreck lies on its side, pews nailed to the deck. Something with too many hands guards a smouldering coal in the pulpit.";
+    if (r == 7) return "Stranded skiffs shiver on the salt. A green light flickers under the boards of the nearest one. SEARCH the wreckage.";
+    if (r == 8) return "A cathedral of ribs. Blue fire swims in a glass jar caught between two teeth. From inside the skull comes the click of a lock. Try OPEN with a key.";
+    return "A lens the size of a millstone turns by inches. Black wings beat against the glass from the inside. Beyond them a ship drifts toward the rocks.";
+}
+
+string search(int r) {
+    if (r == 0) return "A maker's mark reads 'As sung in the Hall of Soundings.'";
+    if (r == 1) return "The door bears a pear tree, a wreck and a whale, each inlaid in copper.";
+    if (r == 2) return "The keeper's song: 'HIGH flies the tern, LOW dives the seal, MID tide brings my love home.'";
+    if (r == 3) return "The gull opens one pewter eye. 'I was a prince once,' it lies.";
+    if (r == 4) return "Iona's log is open to the last entry. 'My boy is aboard the ship. I know the sound of his horn.'";
+    if (r == 5) return "Each shell is engraved with the name of a sailor who made it home.";
+    if (r == 6) return "A list of drowned hands. The last line is still wet.";
+    if (r == 7) return "You find a verdigris key and a strip of tin under the keel.";
+    if (r == 8) return "Tiny letters on the lock read 'Property of the skiff master'.";
+    return "In the curved glass your reflection is already wearing a keeper's coat.";
+}
+
+string talk(int r) {
+    if (r == 4) return "Iona says, 'Our beacon went out when the moth came. Bring fire from the bells, the wreck and the whale. Go north and up. Kill that thing and LIGHT the lamp before my boy hits the reef.'";
+    if (r == 3) return "Fen says, 'Salvage tin on the flats and from a beast. Bring two scrap here. When a beast winds up, GUARD to turn its blow against it.'";
+    if (r == 5) return "The fishmonger says, 'One shell of broth cures twelve hurt. DRINK whenever you like. Even in battle.'";
+    return "The wind answers in a voice almost like your own.";
+}
+
+string melody(int r) {
+    if (r == 0) return "high low mid";
+    return "";
+}
+
+string objective(int mask) {
+    if ((mask & 1) == 0) return "Sound the bells in the northwest. The song is in the northeast hall.";
+    if ((mask & 2) == 0) return "Defeat the Drowned Sexton in the southwest wreck.";
+    if ((mask & 4) == 0) return "Search the southern flats for the key. Open the jar at Whalefall.";
+    if ((mask & 8) == 0) return "Climb UP from Beacon Stair. Defeat the Velvet Moth.";
+    if ((mask & 16) == 0) return "LIGHT the beacon in the Lantern Room.";
+    return "The ship is safe. Return to Iona at Saltwake Quay.";
+}

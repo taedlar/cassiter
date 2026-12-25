@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saltwake · The Last Beacon</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#f2c185;--surf:#85d5c6;--edge:#30454d;--dim:#96adb0}
+body{margin:0;background:radial-gradient(ellipse at top,#18303a,#081319 75%);color:#dce7e2;font:15px/1.55 'Courier New',monospace;min-height:100vh}
+main{max-width:1100px;margin:auto;padding:0 26px 24px}
+header,footer,.row,form{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{height:68px;color:var(--gold);letter-spacing:4px;font:bold 15px Georgia,serif}
+small,h2,footer,#online{font:11px/1.4 system-ui;letter-spacing:2px;text-transform:uppercase;color:var(--dim)}
+#online{color:var(--surf);letter-spacing:1px}
+article,aside{background:#0b181e;border:1px solid var(--edge);min-width:0;display:flex;flex-direction:column}
+.layout{display:grid;grid-template-columns:1fr 310px;gap:16px;height:calc(100dvh - 120px);min-height:670px}
+figure{position:relative;margin:0;overflow:hidden;height:clamp(140px,21vh,220px);flex:none}
+canvas{width:100%;height:100%;image-rendering:pixelated}
+figcaption{position:absolute;bottom:0;left:0;padding:12px 24px;width:100%;background:linear-gradient(transparent,#0b181e);text-shadow:1px 2px 4px #06121b}
+h1{font:normal clamp(32px,5vw,58px)/1 Georgia,serif;letter-spacing:-2px;margin:0 0 6px;color:#fff3d8}
+figcaption small{color:#ffdda5;letter-spacing:4px}
+#log{padding:8px 25px 20px;overflow:auto;flex:1;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#36545a transparent}
+p{margin:0 0 9px}
+.title{font:24px Georgia;color:var(--gold);margin:20px 0 10px}
+.echo{color:#8cb5b7;margin:12px 0 8px}
+.info{color:var(--surf)}.warn{color:#ffab89}
+#actions{display:flex;gap:7px;flex-wrap:wrap;padding:10px 18px}
+button,input{font:inherit;color:inherit}
+button{border:1px solid #35515a;border-radius:4px;background:#142831;cursor:pointer;font-size:13px;padding:6px 10px}
+button:hover,button:focus-visible{background:#28454b;color:#fff;border-color:var(--surf)}
+form{border-top:1px solid var(--edge);padding:14px 20px;background:#102129;color:var(--gold);font-size:18px}
+input{flex:1;min-width:0;background:none;outline:none;border:none;color:#fff;font-size:16px}
+form button{background:var(--gold);border:none;color:#17232a;font-weight:bold;padding:8px 16px}
+section{padding:18px 20px}
+section+section{border-top:1px solid var(--edge)}
+h2{margin:0 0 13px;color:var(--gold)}
+#name{font:22px Georgia;overflow-wrap:anywhere}
+meter{display:block;width:100%;height:12px;margin:8px 0 10px;appearance:none;background:#233941;border:none}
+meter::-webkit-meter-bar{background:#233941;border:none;border-radius:0}
+meter::-webkit-meter-optimum-value{background:var(--surf)}
+meter::-moz-meter-bar{background:var(--surf)}
+#pack,#hp{font-size:13px;color:var(--surf)}
+#chart{display:grid;grid-template-columns:repeat(3,1fr);gap:13px 10px;background:linear-gradient(var(--edge),var(--edge)) center/1px 100% no-repeat}
+#chart button{padding:9px 0;position:relative;font-size:12px}
+#chart button:nth-child(3n+1)::after,#chart button:nth-child(3n+2)::after{content:"";position:absolute;right:-11px;top:50%;width:10px;height:1px;background:var(--edge)}
+#chart button:first-child{grid-column:2;grid-row:1}
+#chart button:nth-child(2){grid-column:1;grid-row:2}#chart button:nth-child(n+2):nth-child(-n+4){grid-row:2}#chart button:nth-child(n+5):nth-child(-n+7){grid-row:3}#chart button:nth-child(n+8){grid-row:4}
+#chart button.here{color:var(--gold);border-color:var(--gold);background:#3b3225}
+#chart button:disabled:not(.here){cursor:default;color:#81999d;background:#102028;border-color:#253c46}
+#hint{color:#b8caca;font-size:12px;margin-top:12px}
+#quest{font:17px/1.5 Georgia;color:#dcded4}
+#sparks{font-size:12px;display:flex;justify-content:space-between;color:#93a5ae;margin-bottom:14px}
+.lit{color:var(--gold)}
+aside{overflow:auto}
+footer{padding:14px 0;font-size:10px}
+@media(max-width:850px){.layout{display:flex;flex-direction:column;height:auto;min-height:0}article{height:calc(100dvh - 70px);min-height:500px}main{padding:0 9px 20px}header{height:54px}figure{height:128px}#log{padding:6px 14px;font-size:14px}#actions{padding:8px}footer{letter-spacing:1px}}
+</style>
+<main>
+<header><span>✦ &nbsp;CASSITER</span><span id="online">Connecting</span></header>
+<div class="layout">
+<article>
+<figure><canvas width="420" height="110" aria-hidden="true"></canvas><figcaption><h1>Saltwake</h1><small>The Last Beacon</small></figcaption></figure>
+<div id="log" role="log" aria-live="polite"></div>
+<div id="actions"></div>
+<form><span>❯</span><input aria-label="Enter command" autocomplete="off" maxlength="220" placeholder="Your name…" autofocus><button>Enter ↵</button></form>
+</article>
+<aside>
+<section><h2>Voyager</h2><div class="row"><span id="name">Unknown</span><span id="hp">— HP</span></div>
+<meter min="0" max="24" value="0" aria-label="Health"></meter><div id="pack">Waiting at the quay</div></section>
+<section><h2>Harbor chart &nbsp; ↑ N</h2><div id="chart"></div><div id="hint">Select an adjacent location to move.</div></section>
+<section><h2 id="goal">The three sparks</h2><div id="sparks"></div><div id="quest">A ship is lost in the fog. Speak to the keeper at Saltwake Quay.</div></section>
+</aside>
+</div><footer><span>Saltwake · Live multiplayer</span><span>↑ ↓ &nbsp; Command history</span></footer>
+</main>
+<script>
+const $ = s => document.querySelector(s)
+const c = $('canvas').getContext('2d')
+function landscape(lit) {
+  let seed=427
+  const rand=()=> (seed=seed*16807%2147483647)/2147483647
+  const rect=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.floor(x),Math.floor(y),w,h)}
+  const sky=['#102638','#163448','#1c4255','#285361','#356470','#517c7d','#75958a','#bda783','#ebba83']
+  sky.forEach((color,i)=>rect(0,i*9,420,10,color))
+  for(let i=0;i<74;i++)rect(rand()*420,rand()*48,1,1,'#f9dea7')
+  for(let y=-15;y<=15;y++){
+    const w=Math.round(Math.sqrt(225-y*y))
+    rect(253-w,41+y,w*2,1,'#ffe2a5')
+  }
+  for(let i=0;i<24;i++)rect(rand()*420,30+rand()*37,12+rand()*58,1+rand()*2,'#38617282')
+  for(let x=0;x<420;x++){
+    const h=Math.floor(9+4*Math.sin(x/8)+5*Math.cos(x/19)+rand()*3)
+    rect(x,80-h,1,h,'#365362')
+  }
+  rect(0,78,420,32,'#1a414e')
+  for(let i=0;i<420;i++){
+    const x=rand()*420,y=rand()*32
+    rect(x,78+y,1+rand()*12,1,Math.abs(x-250)<rand()*42?'#d5ae77':i%2?'#37616a':'#102c3b')
+  }
+  const dark='#0b202d'
+  for(let x=283;x<420;x++){
+    const top=82-Math.min(20,(x-283)*.44)+Math.sin(x/9)*3+rand()*3
+    rect(x,top,1,110,dark)
+  }
+  for(let y=0;y<38;y++){
+    let w=5+Math.floor(y/8)
+    rect(336-w,30+y,w*2,1,'#d3ae82')
+    rect(336,30+y,w,1,'#694b42')
+    if(y>13 && y<22)rect(336-w,30+y,w*2,1,'#9c4f3a')
+  }
+  if(lit)for(let i=0;i<235;i++)rect(330-i,25-i*.1,1,2+i*.2,'#ffe7a787')
+  rect(327,29,18,3,dark);rect(330,21,12,8,dark);rect(332,22,8,7,lit?'#fffada':'#f7ad52')
+  rect(335,13,1,10,dark)
+  for(let i=0;i<7;i++)rect(335-i,15+i,2+i*2,1,dark)
+  rect(332,39,2,4,dark);rect(332,57,3,7,dark)
+  for(let x of [360,378,396]){
+    rect(x,55,14,14,dark);rect(x+4,59,3,4,'#e8a867')
+    for(let i=0;i<9;i++)rect(x+7-i,47+i,1+i*2,1,dark)
+  }
+  for(let [x,y] of [[201,31],[212,26],[218,34],[292,47]]){
+    for(let i=-3;i<=3;i++)rect(x+i,y-Math.floor(Math.abs(i)/2),1,1,dark)
+  }
+}
+landscape(false)
+const labels=['Bells','Stair','Hall','Forge','Quay','Market','Mercy','Flats','Whale','Lamp']
+const actions=['ring','up','search','forge','talk rest','buy','attack guard','search attack guard','open','attack guard light down']
+const log=$('#log'), input=$('input'), historyList=[]
+let index=0, current=-1, won=false
+function button(parent,label,cmd) {
+  const b=document.createElement('button')
+  b.textContent=label
+  b.disabled=!cmd
+  b.onclick=()=>{if(cmd==='ring'){input.value='ring ';input.focus()}else send(cmd)}
+  $(parent).append(b)
+  return b
+}
+function chart(room) {
+  $('#chart').replaceChildren()
+  for(let i of [9,0,1,2,3,4,5,6,7,8]){
+    let dir=''
+    if(room===1 && i===9)dir='up'
+    else if(room===9 && i===1)dir='down'
+    else if(room>=0 && room<9 && i<9){
+      if(i===room-3)dir='north'
+      if(i===room+3)dir='south'
+      if(i===room-1 && room%3)dir='west'
+      if(i===room+1 && room%3!==2)dir='east'
+    }
+    const b=button('#chart',labels[i],dir)
+    if(i===room)b.className='here'
+    if(dir)b.title='Go '+dir
+  }
+}
+chart(-1)
+function statusLine(line){
+  const [,name,r,h,m,t,s,q,p,...hint]=line.split(' ')
+  $('#name').textContent=name
+  $('#hp').textContent=h+'/24 HP'
+  $('meter').value=+h
+  $('#pack').textContent=m+' coins · '+t+' tonic · '+s+' scrap · '+p+' ATK'
+  $('#quest').textContent=hint.join(' ')
+  $('#sparks').replaceChildren()
+  ;['Bell','Ember','Blue'].forEach((text,i)=>{
+    const el=document.createElement('span'), lit=q&(1<<i)
+    el.textContent=(lit?'◆ ':'◇ ')+text
+    if(lit)el.className='lit'
+    $('#sparks').append(el)
+  })
+  if(q&16 && !won){won=true;landscape(true);$('#goal').textContent='Beacon restored'}
+  if(current===+r)return
+  current=+r
+  chart(current)
+  input.placeholder='Type a command…'
+  $('#actions').replaceChildren()
+  for(const cmd of (actions[current]+' look quest drink inventory who save help').split(' '))button('#actions',cmd,cmd)
+}
+function print(line,kind=''){
+  if(!line)return
+  if(line.startsWith('@state '))return statusLine(line)
+  const el=document.createElement('p')
+  el.className=kind || (line.startsWith('~')||line.includes('FIRST LIGHT')?'title':
+      /Winding up| hits |takes you/.test(line)?'warn':/^(Exits:|Here:)| says:| whispers:| shouts:/.test(line)?'info':'')
+  el.textContent=line
+  log.append(el)
+  if(log.children.length>400)log.firstChild.remove()
+  log.scrollTop=log.scrollHeight
+}
+const port=Number(new URLSearchParams(location.search).get('port')||4001)
+const socket=new WebSocket('ws://127.0.0.1:'+port)
+socket.binaryType='arraybuffer'
+socket.onopen=()=>$('#online').textContent='● Connected'
+socket.onmessage=({data})=>{
+  const text=typeof data==='string'?data:new TextDecoder().decode(data)
+  text.split(/\r?\n/).forEach(line=>print(line))
+}
+socket.onclose=()=>{
+  $('#online').textContent='○ Offline'
+  print('Disconnected. Start ./build/cassiter in the project folder, then reload to enter.','warn')
+  $('#actions').replaceChildren()
+  const b=button('#actions','Reconnect','reload')
+  b.onclick=()=>location.reload()
+}
+function send(cmd){
+  if(!cmd || socket.readyState!==1)return
+  print('› '+(/^resume /i.test(cmd)?'resume …':cmd),'echo')
+  socket.send(cmd+'\n')
+  if(!/^resume /i.test(cmd))historyList.push(cmd)
+  index=historyList.length
+  input.value=''
+  input.focus()
+}
+$('form').onsubmit=e=>{e.preventDefault();send(input.value.trim())}
+input.onkeydown=e=>{
+  if(!['ArrowUp','ArrowDown'].includes(e.key))return
+  e.preventDefault()
+  index=Math.max(0,Math.min(historyList.length,index+(e.key==='ArrowUp'?-1:1)))
+  input.value=historyList[index]||''
+}
+</script>
+</html>
