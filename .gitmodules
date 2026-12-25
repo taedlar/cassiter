@@ -1,0 +1,6 @@
+[submodule "libs/mudmux"]
+	path = libs/mudmux
+	url = ../mudmux.git
+[submodule "libs/lpcvm"]
+	path = libs/lpcvm
+	url = ../lpcvm.git
